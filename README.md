@@ -33,14 +33,18 @@ references/
   founder-example.md        worked illustration (not evidence)
 ```
 
-## Install (agent skill locations)
+## Install
 
-Copy the folder into the host's skill locations, for example:
+skill-forge is a skill folder (a `SKILL.md` plus supporting files), so it works in any host that supports the Agent Skills standard. To use it:
 
-- Antigravity: `.agents/skills/` in the workspace, or `~/.gemini/config/skills/` globally.
-- Hermes: `~/.hermes/skills/productivity/`.
+1. Download this repo — `git clone git@github.com:omar-m-h18/skill-forge.git` or download the ZIP from GitHub.
+2. Copy the `skill-forge` folder into the host's skill locations, for example:
+   - workspace-level: `<workspace-root>/.agents/skills/skill-forge/`
+   - global: `~/.gemini/config/skills/skill-forge/`, `~/.claude/skills/skill-forge/`, and similar per-host directories.
+   (Use whatever locations your host documents; the folder can live anywhere on the skill search path.)
+3. The host then sees the skill by its `description` trigger; you can also invoke it by name.
 
-The host then sees the skill by its `description` trigger; you can also invoke it by name.
+If your host ships a skill installer command (e.g., `npx skills add ...`), you can use that instead of copying the folder manually.
 
 ## Usage
 
