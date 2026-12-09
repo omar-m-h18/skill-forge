@@ -1,7 +1,7 @@
 ---
 name: skill-forge
-description: Use when building a skill from research. Forge tested.
-version: 2.0.0
+description: Use when building a skill from research — turning a subject or body of work into a tested, reusable SKILL.md skill. Example triggers: "build me a skill for X", "turn this research/body of work into a skill", "forge a skill from…".
+version: 2.1.0
 author: Omar
 license: MIT
 platforms: [linux, macos, windows]
@@ -19,29 +19,24 @@ Turn a subject or body of work into a tested, reusable skill folder. You are the
 
 Use when someone wants a new reusable skill built from a subject, a practitioner's body of work, or an existing folder of material — and wants it evidence-backed and tested rather than a confident-sounding stub. For a one-off fact, answer directly. For medical, legal, financial, safety or other high-stakes decisions, require appropriate expert review; this process is not a credential.
 
-## Onboarding (like a pro)
+Example requests that trigger this skill:
 
-Orientation for a new agent or user before any task. Follow these steps in order; stop when a step has no matching task.
+- "Build me a skill for evaluating feature requests, from Teresa Torres's and Marty Cagan's discovery work."
+- "Turn this folder of my notes and talks into a reusable skill for code review."
+- "Forge a skill from this body of work so my agent can do X the way this practitioner does."
+
+Requests that do **not** trigger it: one-off questions, asking the agent to merely summarize material, or hardening an already-written skill file (a different job).
+
+## How to use this skill
 
 1. Read the frontmatter (name, description, version, license). The `description` is the trigger; if it does not match the task, do not use this skill.
-2. Read "When to use" and check its triggers. If none match, do not use this skill.
+2. Check "When to use" above. If no trigger matches, do not use this skill.
 3. Read "Requirements and how to run" for host-tool and saving rules.
-4. Load the linked resources only when the procedure stage says to: [Research workbook](templates/research-workbook.md) at step 2, [Skill output template](templates/topic-skill.md) at step 6, [Evaluation guide](references/evaluation.md) at steps 2 and 7, [Worked example](references/founder-example.md) at any point for illustration.
-5. Begin at Procedure step 1: define the job, not just the subject. Ask only for the missing job, the standard the work must meet, trusted sources and constraints.
-6. Complete the procedure, then hand off the generated skill folder per step 8.
-
-Onboarding is not: an expert persona, a guarantee of expertise, or permission to install, publish or change the host's instructions.
-
-## How to use
-
-This skill is used when the host agent loads it and the task matches "When to use". Usage contract:
-
-1. Read the frontmatter (name, description, version, license).
-2. Check "When to use" triggers; if none match, do not use this skill.
-3. Read "Requirements and how to run" for host-tool and saving rules.
-4. Follow the Procedure steps 1-8 in order.
-5. Load linked resources only at the stage that says so.
+4. Begin at Procedure step 1: define the job, not just the subject. Ask only for the missing job, the standard the work must meet, trusted sources and constraints.
+5. Follow Procedure steps 1-8 in order. Load linked resources only when the procedure stage says to: [Research workbook](templates/research-workbook.md) at step 2, [Skill output template](templates/topic-skill.md) at step 6, [Evaluation guide](references/evaluation.md) at steps 2 and 7, [Worked example](references/founder-example.md) at any point for illustration.
 6. At step 8, deliver the generated skill folder with a plain-language usage prompt and the exact file list.
+
+This is not: an expert persona, a guarantee of expertise, or permission to install, publish or change the host's instructions.
 
 ## Requirements and how to run
 

@@ -1,55 +1,16 @@
-Skill Forge v2 (shareable edition)
-=================================
+Skill Forge v2.1.0
+==================
 
-What this is
-------------
-Skill Forge is a builder skill: it turns a subject or body of work into a
-tested, reusable skill folder. You are the student; the goal is better work
-from the agent, not an expert persona, a giant report, or a guarantee of
-expertise. The output is a separate skill folder for the researched
-application. This edition is intended to be shared with others: copy the
-folder anywhere agents or humans read skills from (for example
-.agents/skills/ or ~/.gemini/config/skills/).
+Skill Forge turns research into a tested, reusable agent skill: it finds
+primary sources, keeps an evidence ledger, writes the skill folder, then
+tests it against a baseline and fresh cases before handoff.
 
-License: MIT. Version: 2.0.0. Author: Omar.
+This file used to repeat the README. It now only points at the two
+documents that stay current:
 
-How to use it
--------------
-1. A host agent loads this skill when the task matches its description
-   ("Use when building a skill from research").
-2. The agent reads the SKILL.md frontmatter (name, description, version,
-   license), then follows "When to use", "Onboarding (like a pro)",
-   "How to use", and the Procedure steps 1-8 in order.
-3. Linked resources are loaded only at the indicated stage:
-   - templates/research-workbook.md — at Procedure step 2
-   - templates/topic-skill.md — at Procedure step 6
-   - references/evaluation.md — at steps 2 and 7
-   - references/founder-example.md — for illustration
-4. At Procedure step 8, deliver the generated skill folder with a
-   plain-language usage prompt and the exact file list. Install or
-   publish only if separately authorized.
+- Humans:      README.md (overview, install, FAQ) and docs/guide.md
+- Your agent:  AGENT-INSTALL.md — give your agent the repo link and this
+               file's companion prompt from the README ("install this
+               for me") and it will find the rest itself.
 
-Onboarding (like a pro)
------------------------
-Orientation for a new agent or user before any task:
-1. Read the frontmatter (name, description, version, license). The
-   description is the trigger; if it does not match the task, do not
-   use this skill.
-2. Read "When to use" and check its triggers.
-3. Read "Requirements and how to run" for host-tool and saving rules.
-4. Load linked resources only when the procedure stage says so.
-5. Begin at Procedure step 1: define the job, not just the subject.
-
-Files
------
-- SKILL.md — agent-facing instructions (the md for agents)
-- skill-forge.txt — this human-readable file
-- templates/research-workbook.md
-- templates/topic-skill.md
-- references/evaluation.md
-- references/founder-example.md
-
-Pitfalls and verification
---------------------------
-See the "Pitfalls" and "Verification before delivery" sections of SKILL.md.
-This process is not a credential and does not grant new permissions.
+The skill itself is SKILL.md + templates/ + references/. MIT, by Omar.
