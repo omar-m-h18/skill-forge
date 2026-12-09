@@ -17,7 +17,7 @@ Copy this prompt into your agent (OpenCode, Claude Code, Codex, Gemini CLI, Herm
 > Install this skill for me: https://github.com/omar-m-h18/skill-forge
 > Read https://raw.githubusercontent.com/omar-m-h18/skill-forge/main/AGENT-INSTALL.md and follow it exactly. When done, tell me where you installed it and how you verified it works.
 
-Your agent fetches the skill, puts it where your host looks for skills, checks it landed correctly, and reports back. That’s it.
+Your agent fetches the skill, puts it where your host looks for skills, checks it landed correctly, and reports back. That’s it. The repo also carries an `AGENTS.md`, so an agent that simply clones or opens the folder gets pointed at the same install steps automatically — no second link needed.
 
 ### 2. One command in a terminal
 
@@ -58,6 +58,21 @@ Start a **new session** (most hosts only notice new skills then), and ask for th
 > Build me a skill for evaluating feature requests from creator-tool users, from Teresa Torres’s and Marty Cagan’s discovery work.
 
 Skill Forge asks only for what’s missing (what “good” looks like, which sources you trust, your limits), then: captures a baseline of how your agent does today → reads primary sources with an evidence ledger → writes the new skill → tests it on the same tasks plus fresh reserved cases → hands you the finished skill folder with a usage prompt and honest gaps. A plain-language tour: **[docs/guide.md](docs/guide.md)**.
+
+Here’s the shape of a run (illustrative exchange, not a transcript):
+
+> **You:** Build me a skill for evaluating feature requests from creator-tool users, from Teresa Torres’s and Marty Cagan’s discovery work. Good decisions check evidence of a real problem, not enthusiasm.
+> **Agent:** Two gaps before I start — which sources should I trust, and any limits on time or access? …anything I can’t read will be listed as a gap, not filled in.
+> **You:** Their books and talks are fine. Keep private customer notes out of the skill.
+> **Agent (later):** Done. You get a `feature-request-discovery/` folder (lean `SKILL.md` + evidence/examples/tests references), tested against your baseline on the same tasks plus fresh cases. Untested: one source I could only excerpt — labelled in the handoff.
+
+**Copy-paste starters** — pick the shape that matches what you have:
+
+- From a subject and trusted names: `Build me a skill for [the job], from [whose work / which sources].`
+- From material you already collected: `Turn the material in [folder or files] into a reusable skill for [the job]. Keep private notes out of the generated skill.`
+- Not sure yet: `I want a skill for [roughly what], but I haven’t pinned down the job or sources. Ask me only what’s missing: the job, what good looks like, trusted sources, and limits.`
+
+**What to expect:** a short question round, then research and testing that scale with your scope and budget — there is no fixed length or quota, and a narrow job finishes far sooner than a broad one. If sources turn out unreadable or files can’t be saved, you get a clearly labelled partial result (or the complete files with their intended paths), never a fake “complete”.
 
 ## What it does, in eight steps
 
@@ -123,6 +138,7 @@ MIT, free. Use it, copy it, share it — see [LICENSE](LICENSE).
 ```
 SKILL.md                     agent-facing instructions (the skill itself)
 install.sh                   one-command installer (auto-detects your hosts)
+AGENTS.md                    tells agents opening this repo how to install it
 AGENT-INSTALL.md             instructions for an agent installing this for you
 docs/
   install.md                 every host's folder, update/uninstall, troubleshooting

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added root `AGENTS.md`: agents that clone/open this repo are pointed at
+  `AGENT-INSTALL.md` automatically when asked to install skill-forge.
+- README: illustrative example exchange, copy-paste starter prompts, and
+  honest expectations about effort and partial results.
+
 ## 2.1.0 — 2026-12-09
 
 Documentation and install overhaul, so anyone can install skill-forge
