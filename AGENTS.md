@@ -7,7 +7,7 @@ up. Do exactly this:
 
 1. Read **[AGENT-INSTALL.md](AGENT-INSTALL.md)** in this repo and follow it
    exactly, in order. It is the only authority for the install.
-2. The payload is only `SKILL.md`, `templates/`, and `references/` — copy
+2. The payload is only `SKILL.md`, `LICENSE`, `templates/`, and `references/` — copy
    those into your host's skills folder as `skill-forge/` (see
    AGENT-INSTALL.md step 2 for where that is).
 3. Verify per AGENT-INSTALL.md step 5, then report back using its step-6

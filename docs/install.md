@@ -40,8 +40,13 @@ cd skill-forge
 ```
 
 With no arguments the installer looks for host config folders
-(`~/.config/opencode`, `~/.claude`, `~/.codex`, `~/.gemini`, `~/.hermes`)
-and installs into each detected host’s global skills folder. If it finds
+(`${XDG_CONFIG_HOME:-~/.config}/opencode`, `${CLAUDE_CONFIG_DIR:-~/.claude}`,
+`~/.codex`, `~/.gemini`, `~/.hermes` — it honours `XDG_CONFIG_HOME` for
+OpenCode and `CLAUDE_CONFIG_DIR` for Claude Code)
+and installs into each detected host’s global skills folder. Copies are
+per-host physical copies; because some hosts also scan shared folders
+(see the OpenCode note below), a host may see duplicate skills — pass
+`--harness NAME` if you want exactly one copy. If it finds
 none, it uses the shared `~/.agents/skills/` folder that several hosts read.
 
 Useful options:
@@ -59,6 +64,13 @@ Updating is just running `./install.sh` again from a fresh clone: identical
 copies are skipped (“already up to date”); a changed copy is backed up to
 `skill-forge.bak.<timestamp>` before the new version replaces it.
 
+**Rolling back an update:** remove the new `skill-forge/` copy, then move
+the backup back into place: `mv skill-forge.bak.<timestamp> skill-forge`
+(in the same skills folder). Backups live inside the scanned skills folder
+and some hosts may discover them as duplicate skills, so once a version is
+confirmed good, move backups out of the skills folder or delete them.
+`--uninstall` makes no backup of its own — it deletes the copy outright.
+
 ## 3. Copy by hand
 
 Create the skills folder for your host (table below), make a `skill-forge`
@@ -67,6 +79,7 @@ folder inside it, and copy in exactly these files from this repo:
 ```
 skill-forge/
 ├── SKILL.md
+├── LICENSE
 ├── templates/research-workbook.md
 ├── templates/topic-skill.md
 ├── references/evaluation.md
@@ -83,8 +96,8 @@ Checked against each host’s current documentation (2026-12-09):
 
 | Host | Global | Project |
 |---|---|---|
-| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| OpenCode | `${XDG_CONFIG_HOME:-~/.config}/opencode/skills/` | `.opencode/skills/` |
+| Claude Code | `${CLAUDE_CONFIG_DIR:-~/.claude}/skills/` | `.claude/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
 | Hermes | `~/.hermes/skills/` | — (global only) |
@@ -92,9 +105,13 @@ Checked against each host’s current documentation (2026-12-09):
 
 Notes:
 
-- **OpenCode** also scans `~/.claude/skills/` and `~/.agents/skills/` as
-  compatibility locations, and `.claude/skills/` / `.agents/skills/` in
-  projects — one copy in a shared folder can serve several hosts.
+- **OpenCode** also scans `${CLAUDE_CONFIG_DIR:-~/.claude}/skills/` and
+  `~/.agents/skills/` as compatibility locations, and `.claude/skills/` /
+  `.agents/skills/` in projects — one copy in a shared folder can serve
+  several hosts. The installer honours `XDG_CONFIG_HOME` (OpenCode) and
+  `CLAUDE_CONFIG_DIR` (Claude Code); unset, both behave as the `~/…`
+  defaults above. Other harnesses have no equivalent env override in the
+  installer and keep their `~/…` homes.
 - **Gemini CLI** also accepts `~/.agents/skills/` / `.agents/skills/` as
   aliases, and can install a skill itself: `gemini skills install
   github.com/omar-m-h18/skill-forge.git`. Project-scope workspace skills
@@ -111,7 +128,7 @@ Notes:
 
 1. The file exists: `<skills-folder>/skill-forge/SKILL.md`
 2. Its first lines include `name: skill-forge`
-3. `templates/` and `references/` came across (2 files each)
+3. `LICENSE` came across, and `templates/` and `references/` came across (2 files each)
 
 Then **restart your host or start a new session** — most hosts only scan for
 new skills at startup, so “it’s installed but nothing happens” usually just
@@ -165,3 +182,6 @@ installed copy and expect the repo to know.
 `./install.sh --uninstall` (add `--harness`/`--scope` to target one
 location). It refuses to remove a folder whose `SKILL.md` isn’t
 skill-forge’s, and timestamped backups are left in place for you to delete.
+Uninstall itself makes no backup — the removal is immediate, so restore
+from a timestamped backup first if you might want the old copy back (see
+**Rolling back an update** above).

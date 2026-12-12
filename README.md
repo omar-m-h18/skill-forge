@@ -4,7 +4,7 @@
 
 Stop re-explaining the same research to your agent in every session. Skill Forge is a research-first builder that turns a subject or body of work into a tested, reusable agent skill — for any host that reads `SKILL.md`. It finds primary sources, keeps an evidence ledger, writes the skill, then tests it against a baseline and fresh cases before you call it done.
 
-*Status: v2.1.0 · MIT · Works in OpenCode, Claude Code, Codex, Gemini CLI, Hermes, and any Agent Skills host.*
+*Status: v2.1.0 · MIT · Works in OpenCode, Claude Code, Codex, Gemini CLI, Hermes, and any Agent Skills host. On Windows, use install Path 1 below or run the installer under WSL/Git Bash (Path 2 needs a POSIX shell).*
 
 ---
 
@@ -19,7 +19,7 @@ Copy this prompt into your agent (OpenCode, Claude Code, Codex, Gemini CLI, Herm
 
 Your agent fetches the skill, puts it where your host looks for skills, checks it landed correctly, and reports back. That’s it. The repo also carries an `AGENTS.md`, so an agent that simply clones or opens the folder gets pointed at the same install steps automatically — no second link needed.
 
-### 2. One command in a terminal
+### 2. One command in a terminal (Linux/macOS; Windows: Path 1, or WSL/Git Bash)
 
 ```bash
 git clone https://github.com/omar-m-h18/skill-forge.git
@@ -27,7 +27,7 @@ cd skill-forge
 ./install.sh
 ```
 
-No questions asked: the installer detects which agent hosts you have (OpenCode, Claude Code, Codex, Gemini CLI, Hermes), copies the skill into each one’s skills folder, and verifies the result. You’ll see output like:
+No questions asked: the installer detects which agent hosts you have (OpenCode, Claude Code, Codex, Gemini CLI, Hermes), copies the skill into each one’s skills folder, and verifies the result. It installs a separate physical copy per detected host — hosts that also scan shared folders may then see duplicates, so pass `--harness NAME` if you want exactly one copy. When an existing copy differs it is first backed up with a timestamp (`skill-forge.bak.<timestamp>`); preview any run with `--dry-run`, and undo with `--uninstall` (which itself makes no backup). You’ll see output like:
 
 ```
 • installed version 2.1.0 → /home/you/.config/opencode/skills/skill-forge
@@ -40,12 +40,12 @@ Options when you need them: `--harness claude` (one host only), `--scope project
 
 ### 3. Copy it by hand
 
-Create a folder named `skill-forge` inside your host’s skills directory (table below), then copy these files into it: `SKILL.md`, the `templates/` folder, and the `references/` folder. Restart your host or start a new session. Details, including every host’s exact folder: **[docs/install.md](docs/install.md)**.
+Create a folder named `skill-forge` inside your host’s skills directory (table below), then copy these files into it: `SKILL.md`, `LICENSE`, the `templates/` folder, and the `references/` folder. Restart your host or start a new session. Details, including every host’s exact folder: **[docs/install.md](docs/install.md)**.
 
 | Host | Global (every project) | Project (this repo only) |
 |---|---|---|
-| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| OpenCode | `${XDG_CONFIG_HOME:-~/.config}/opencode/skills/` | `.opencode/skills/` |
+| Claude Code | `${CLAUDE_CONFIG_DIR:-~/.claude}/skills/` | `.claude/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
 | Hermes | `~/.hermes/skills/` | — |
@@ -125,7 +125,8 @@ It works with whatever your host provides. If your agent cannot browse, it asks 
 No — and it won’t claim to. The deliverable is an auditable, tested skill folder with stated limits, not a guarantee of expertise. Passing a few test cases never proves mastery, and the skill says so.
 
 **How do I update or remove it?**
-Run `./install.sh` again from a fresh clone — identical copies are skipped, changed copies are backed up with a timestamp before replacement. `./install.sh --uninstall` removes it (backups are left untouched).
+Run `./install.sh` again from a fresh clone — identical copies are skipped, changed copies are backed up with a timestamp before replacement. `./install.sh --uninstall` removes it (backups are left untouched; uninstall itself makes no backup, so it cannot be undone except by reinstalling or restoring a backup).
+**Rolling back an update:** delete the new `skill-forge/` copy, then rename the timestamped backup back: `mv skill-forge.bak.<timestamp> skill-forge`. Backups sit inside the skills folder and some hosts may discover them as duplicate skills — once a version is confirmed good, move backups out of the skills folder (or delete them).
 
 **Is my research private?**
 The research workbook is a working record kept *outside* the generated skill, precisely so private notes and source copies never leak into a shared folder. Only the finished skill’s rules and short, attributed passages travel with it.
@@ -137,6 +138,7 @@ MIT, free. Use it, copy it, share it — see [LICENSE](LICENSE).
 
 ```
 SKILL.md                     agent-facing instructions (the skill itself)
+LICENSE                        MIT license (ships inside the installed skill)
 install.sh                   one-command installer (auto-detects your hosts)
 AGENTS.md                    tells agents opening this repo how to install it
 AGENT-INSTALL.md             instructions for an agent installing this for you

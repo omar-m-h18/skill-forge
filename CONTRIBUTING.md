@@ -5,13 +5,13 @@ Thanks for helping. The rules that keep this repo trustworthy are short:
 ## The repo is the source of truth
 
 - Make changes in a clone of this repo, never in an installed copy under `~/.agents/skills/`, `~/.claude/skills/`, etc. Installed copies are deployments; edits there drift silently (this already happened once — see CHANGELOG 2.0.0 → 2.1.0).
-- The skill’s payload is exactly `SKILL.md`, `templates/`, and `references/`. Those are what `install.sh` and [AGENT-INSTALL.md](AGENT-INSTALL.md) copy. Docs (`README.md`, `docs/`, `AGENT-INSTALL.md`) are for humans and installing agents; they don’t ship inside the installed skill folder.
+- The skill’s payload is exactly `SKILL.md`, `LICENSE`, `templates/`, and `references/`. Those are what `install.sh` and [AGENT-INSTALL.md](AGENT-INSTALL.md) copy. Docs (`README.md`, `docs/`, `AGENT-INSTALL.md`) are for humans and installing agents; they don’t ship inside the installed skill folder.
 
 ## Changing the skill (`SKILL.md`)
 
 - Keep it lean: trigger, scope, core procedure, pitfalls, verification. Detail goes in `references/` and loads on demand.
 - The `description` frontmatter is the trigger — keep it in the words users actually type (“build me a skill for…”). Test both activation (right prompt loads it) and non-activation (unrelated prompt doesn’t).
-- Bump `version:` in the frontmatter, the version line in `README.md`, and add a `CHANGELOG.md` entry in the same change.
+- Bump `metadata.version` in the `SKILL.md` frontmatter (`version`/`author` live under `metadata:` per the Agent Skills spec — spec top-level fields are name/description/license/compatibility/metadata, plus `platforms:` retained as a Hermes host-gate extension (Hermes reads top-level `platforms:`; absent means all OSes)), the version line in `README.md`, and add a `CHANGELOG.md` entry in the same change.
 
 ## Changing install behavior
 

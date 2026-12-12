@@ -70,8 +70,8 @@ skills_dir_for() {
   # $1 = harness, uses $SCOPE; prints the skills directory
   if [ "$SCOPE" = "global" ]; then
     case "$1" in
-      opencode) printf '%s\n' "$HOME/.config/opencode/skills" ;;
-      claude)   printf '%s\n' "$HOME/.claude/skills" ;;
+      opencode) printf '%s\n' "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills" ;;
+      claude)   printf '%s\n' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills" ;;
       codex)    printf '%s\n' "$HOME/.agents/skills" ;;
       gemini)   printf '%s\n' "$HOME/.gemini/skills" ;;
       hermes)   printf '%s\n' "$HOME/.hermes/skills" ;;
@@ -112,8 +112,8 @@ elif [ "$SCOPE" = "project" ]; then
   add_target "$PWD/.agents/skills"
 else
   found=0
-  [ -d "$HOME/.config/opencode" ] && { add_target "$(skills_dir_for opencode)"; found=1; }
-  [ -d "$HOME/.claude" ]         && { add_target "$(skills_dir_for claude)"; found=1; }
+  [ -d "${XDG_CONFIG_HOME:-$HOME/.config}/opencode" ] && { add_target "$(skills_dir_for opencode)"; found=1; }
+  [ -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" ]         && { add_target "$(skills_dir_for claude)"; found=1; }
   [ -d "$HOME/.codex" ]          && { add_target "$(skills_dir_for codex)"; found=1; }
   [ -d "$HOME/.gemini" ]         && { add_target "$(skills_dir_for gemini)"; found=1; }
   [ -d "$HOME/.hermes" ]         && { add_target "$(skills_dir_for hermes)"; found=1; }
@@ -129,15 +129,21 @@ if [ "$UNINSTALL" -eq 0 ]; then
   [ -f "$SOURCE/SKILL.md" ] || { echo "error: no SKILL.md in $SOURCE (pass --source DIR, or run from a skill-forge clone)" >&2; exit 1; }
   grep -q "^name:[[:space:]]*$SKILL_NAME[[:space:]]*$" "$SOURCE/SKILL.md" \
     || { echo "error: $SOURCE/SKILL.md does not declare 'name: $SKILL_NAME'" >&2; exit 1; }
-  [ -d "$SOURCE/templates" ] && [ -d "$SOURCE/references" ] \
-    || { echo "error: $SOURCE is missing templates/ or references/" >&2; exit 1; }
-  VERSION=$(sed -n 's/^version:[[:space:]]*//p' "$SOURCE/SKILL.md" | head -n 1)
+  for payload in "SKILL.md" "LICENSE" "templates/research-workbook.md" "templates/topic-skill.md" "references/evaluation.md" "references/founder-example.md"; do
+    [ -s "$SOURCE/$payload" ] \
+      || { echo "error: $SOURCE is missing payload file $payload (or it is empty)" >&2; exit 1; }
+  done
+  # Prefer metadata.version (indented); fall back to top-level version: for
+  # old source copies. Surrounding quotes are stripped either way.
+  VERSION=$(sed -n 's/^[[:space:]][[:space:]]*version:[[:space:]]*//p' "$SOURCE/SKILL.md" | head -n 1 | tr -d "\"'")
+  [ -n "$VERSION" ] || VERSION=$(sed -n 's/^version:[[:space:]]*//p' "$SOURCE/SKILL.md" | head -n 1 | tr -d "\"'")
 else
   VERSION="(uninstall)"
 fi
 
 same_payload() {
   cmp -s "$SOURCE/SKILL.md" "$1/$SKILL_NAME/SKILL.md" 2>/dev/null \
+    && cmp -s "$SOURCE/LICENSE" "$1/$SKILL_NAME/LICENSE" 2>/dev/null \
     && diff -rq "$SOURCE/templates" "$1/$SKILL_NAME/templates" >/dev/null 2>&1 \
     && diff -rq "$SOURCE/references" "$1/$SKILL_NAME/references" >/dev/null 2>&1
 }
@@ -194,16 +200,28 @@ act_one() {
   fi
   mkdir -p "$dest"
   cp "$SOURCE/SKILL.md" "$dest/SKILL.md"
+  cp "$SOURCE/LICENSE" "$dest/LICENSE"
   cp -R "$SOURCE/templates" "$dest/templates"
   cp -R "$SOURCE/references" "$dest/references"
 
-  # Verify what landed.
-  grep -q "^name:[[:space:]]*$SKILL_NAME[[:space:]]*$" "$dest/SKILL.md" \
+  # Verify what landed; on failure roll back so no partial copy remains.
+  if ! { grep -q "^name:[[:space:]]*$SKILL_NAME[[:space:]]*$" "$dest/SKILL.md" \
+    && [ -s "$dest/LICENSE" ] \
     && [ -f "$dest/templates/research-workbook.md" ] \
     && [ -f "$dest/templates/topic-skill.md" ] \
     && [ -f "$dest/references/evaluation.md" ] \
-    && [ -f "$dest/references/founder-example.md" ] \
-    || { echo "error: verification failed for $dest" >&2; return 1; }
+    && [ -f "$dest/references/founder-example.md" ]; }; then
+    if [ -n "$backup" ] && [ -e "$backup" ]; then
+      rm -rf "$dest"
+      mv "$backup" "$dest"
+      echo "• restored previous copy → $dest" >&2
+    else
+      rm -rf "$dest"
+      echo "• removed partial copy → $dest" >&2
+    fi
+    echo "error: verification failed for $dest" >&2
+    return 1
+  fi
   echo "• installed version ${VERSION:-unknown} → $dest"
 }
 

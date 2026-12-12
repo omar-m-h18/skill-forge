@@ -1,11 +1,12 @@
 ---
 name: skill-forge
-description: Use when building a skill from research — turning a subject or body of work into a tested, reusable SKILL.md skill. Example triggers: "build me a skill for X", "turn this research/body of work into a skill", "forge a skill from…".
-version: 2.1.0
-author: Omar
+description: 'Use when building a skill from research — turning a subject or body of work into a tested, reusable SKILL.md skill. Example triggers: "build me a skill for X", "turn this research/body of work into a skill", "forge a skill from…".'
 license: MIT
+compatibility: Runs on Linux, macOS and Windows.
 platforms: [linux, macos, windows]
 metadata:
+  author: Omar
+  version: "2.1.0"
   hermes:
     tags: [skills, meta, research, authoring, evaluation]
     related_skills: [hermes-agent]
@@ -29,7 +30,7 @@ Requests that do **not** trigger it: one-off questions, asking the agent to mere
 
 ## How to use this skill
 
-1. Read the frontmatter (name, description, version, license). The `description` is the trigger; if it does not match the task, do not use this skill.
+1. Read the frontmatter (name, description, license, plus version/author under `metadata`). The `description` is the trigger; if it does not match the task, do not use this skill.
 2. Check "When to use" above. If no trigger matches, do not use this skill.
 3. Read "Requirements and how to run" for host-tool and saving rules.
 4. Begin at Procedure step 1: define the job, not just the subject. Ask only for the missing job, the standard the work must meet, trusted sources and constraints.
@@ -54,7 +55,7 @@ Read the user's application, then follow the procedure. Load linked resources on
 
 Ask only for the missing job, the standard the work must meet, trusted sources and constraints. Combine them into one short interview, not an open-ended questionnaire. Reuse answers already provided. Example: "What should I be able to do for you with this subject, what does good work look like, whose work do you trust, and within what time, budget, access and privacy limits?"
 
-Turn "learn product sense" into something testable, such as "evaluate a solo founder's feature requests and choose the next discovery step." Confirm destination and intended sharing before writing. A draft folder is not permission to install, publish or change the host's instructions.
+Turn "learn product sense" into something testable, such as "evaluate a solo founder's feature requests and choose the next discovery step." Confirm destination and intended sharing before writing. A draft folder is not permission to install, publish or change the host's instructions. Defaults unless you choose otherwise: the filled workbook goes to `<cwd>/skill-forge-workbook/<topic>.md` (outside the generated skill), and the generated skill folder to `<cwd>/<skill-name>/` — unless you name a skills directory to install into.
 
 **Done:** a short brief states the application, audience, competence target, allowed sources, effort/budget, privacy boundaries, output location and stop condition. Proceed within clear authorization; ask only if a missing answer changes the work.
 

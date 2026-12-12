@@ -13,4 +13,4 @@ documents that stay current:
                file's companion prompt from the README ("install this
                for me") and it will find the rest itself.
 
-The skill itself is SKILL.md + templates/ + references/. MIT, by Omar.
+The skill itself is SKILL.md + LICENSE + templates/ + references/. MIT, by Omar.

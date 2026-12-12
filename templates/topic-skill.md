@@ -1,6 +1,6 @@
 # New topic skill template
 
-Create a separate folder with the same name as the new skill. Replace all placeholders and remove template commentary. The author and license of a generated skill must reflect the user's choices; do not automatically attribute it to this builder's author. The name must be lowercase letters, numbers and hyphens, with no leading, trailing or repeated hyphens. Use a short capability description, ideally at most 60 characters.
+Create a separate folder with the same name as the new skill. Replace all placeholders and remove template commentary. The author and license of a generated skill must reflect the user's choices; do not automatically attribute it to this builder's author. The name must be lowercase letters, numbers and hyphens, with no leading, trailing or repeated hyphens. Use a capability description of roughly 100-300 characters: what the skill does plus the phrases that should trigger it (the host matches requests against this text).
 
 ```yaml
 ---

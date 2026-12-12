@@ -18,6 +18,8 @@ Repository: https://github.com/omar-m-h18/skill-forge
 
 Prefer a local copy over reading files over the network:
 
+Clone into a temp folder (`/tmp/skill-forge` on macOS/Linux; `%TEMP%\skill-forge` on Windows):
+
 ```bash
 git clone https://github.com/omar-m-h18/skill-forge.git /tmp/skill-forge
 ```
@@ -26,7 +28,7 @@ No `git`? Download the ZIP from the repo's Releases page (or the green
 “Code” button on GitHub) and unzip it. No network at all? Stop and tell the
 user you cannot fetch the skill — do not improvise a version of it.
 
-Check the clone contains at least: `SKILL.md`, `templates/`, `references/`.
+Check the clone contains at least: `SKILL.md`, `LICENSE`, `templates/`, `references/`.
 If `SKILL.md` is missing, stop and report that.
 
 ## Step 2 — Find where your host looks for skills
@@ -37,16 +39,18 @@ for project-only.
 
 | Your host | Global skills folder | Project skills folder |
 |---|---|---|
-| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| OpenCode | `${XDG_CONFIG_HOME:-~/.config}/opencode/skills/` | `.opencode/skills/` |
+| Claude Code | `${CLAUDE_CONFIG_DIR:-~/.claude}/skills/` | `.claude/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Gemini CLI | `~/.gemini/skills/` (or `~/.agents/skills/`) | `.gemini/skills/` (or `.agents/skills/`) |
 | Hermes | `~/.hermes/skills/` | — (global only) |
 | Anything else that reads Agent Skills | `~/.agents/skills/` | `.agents/skills/` |
 
 Detect before you assume: check which host config directories actually exist
-(`~/.config/opencode`, `~/.claude`, `~/.codex`, `~/.gemini`, `~/.hermes`,
-`~/.agents`). If none exists, or you genuinely cannot tell which host you
+(`${XDG_CONFIG_HOME:-~/.config}/opencode`, `${CLAUDE_CONFIG_DIR:-~/.claude}`,
+`~/.codex`, `~/.gemini`, `~/.hermes`, `~/.agents` — the installer honours
+`XDG_CONFIG_HOME` for OpenCode and `CLAUDE_CONFIG_DIR` for Claude Code).
+If none exists, or you genuinely cannot tell which host you
 are, ask the user **one** question naming the candidate folders. Never guess
 silently.
 
@@ -55,7 +59,7 @@ silently.
 Look at `<skills-folder>/skill-forge/`:
 
 - **Does not exist** → continue to step 4.
-- **Exists and is identical** (same `SKILL.md` content) → skip to step 5 and report “already up to date”.
+- **Exists and is identical** (same `SKILL.md`, `LICENSE`, `templates/`, and `references/` content) → skip to step 5 and report “already up to date”. If in doubt, just run the installer — it makes exactly this comparison.
 - **Exists and differs** → move it aside first, keeping a timestamped backup
   (e.g. `skill-forge.bak.20261209-120000`), then continue. Never delete the
   old copy without a backup, and never merge the two.
@@ -66,15 +70,18 @@ Either run the installer from the clone (preferred when a shell is available
 and you have read it, per the scope rules):
 
 ```bash
-cd /tmp/skill-forge
+cd /tmp/skill-forge     # your temp clone folder from step 1
 ./install.sh            # auto-detects your host; add --dry-run to preview
 ```
+
+On native Windows there is no POSIX shell for `./install.sh`; use Path 1 (you installing manually per steps 2–5) or run the script under WSL/Git Bash.
 
 …or copy manually. The skill is exactly these payload files — nothing else:
 
 ```
 skill-forge/
 ├── SKILL.md                    ← from the repo root
+├── LICENSE                     ← from the repo root
 ├── templates/
 │   ├── research-workbook.md
 │   └── topic-skill.md
@@ -93,7 +100,7 @@ All of these must pass before you report success:
 
 1. `<skills-folder>/skill-forge/SKILL.md` exists.
 2. Its frontmatter contains a line `name: skill-forge`.
-3. `templates/research-workbook.md`, `templates/topic-skill.md`,
+3. `LICENSE`, `templates/research-workbook.md`, `templates/topic-skill.md`,
    `references/evaluation.md`, and `references/founder-example.md` all exist
    inside the installed folder.
 4. Tell the user whether their host needs a restart or a new session before
@@ -105,8 +112,8 @@ All of these must pass before you report success:
 ```
 Installed skill-forge:
 - Location: <full path to the installed folder>
-- Version: <version from SKILL.md frontmatter>
-- Files: SKILL.md, templates/ (2), references/ (2)
+- Version: <metadata.version from SKILL.md frontmatter>
+- Files: SKILL.md, LICENSE, templates/ (2), references/ (2)
 - Previous copy: none | backed up to <path>
 - Verification: passed (frontmatter + all payload files present)
 - Next step for you: start a new session if your host needs one, then try:
